@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CampusNest
 
-## Getting Started
+Peta ruangan kampus dan pengajuan peminjaman dalam satu alur. Prototipe untuk
+STACK 2026 (GDGoC ITB), Case 1: Smarter Campus and Learning.
 
-First, run the development server:
+- PRD dan design system: lihat `brand.md` dan dokumen PRD di folder unduhan.
+- Status progres terhadap studi UMS EdLink/SEVIMA: lihat `PROGRESS.md`.
+- Stack: Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript.
+- Data saat ini: demo sintetis untuk Gedung Labtek V, lantai 1–3.
+
+## Menjalankan
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm lint    # ESLint
+pnpm build   # production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Yang sudah ada
 
-## Learn More
+- Token desain di `src/app/globals.css` (`@theme`) dan dokumentasi di `brand.md`.
+- Landing page anti-AI: angka survei asli dengan keterbatasannya, contoh error
+  bentrok, dan daftar batas prototipe.
+- App shell: top bar desktop, bottom nav 4 item di mobile.
+- `/peta`: floor plan SVG interaktif per lantai, pencarian kode/nama, filter
+  kapasitas, legenda status, dan daftar ruangan sebagai alternatif peta.
+- `/booking-saya`: empty state dan penjelasan arti status.
+- `/masuk`: form email kampus dengan validasi domain dan pengungkapan bahwa
+  Supabase belum tersambung.
 
-To learn more about Next.js, take a look at the following resources:
+## Belum ada (sesuai PRD)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Supabase Auth, skema database, RLS, dan constraint `bookings_no_overlap`.
+- Form booking dan penolakan bentrok yang tersimpan.
+- Dashboard admin.
+- Uji konkurensi, deploy, dan data gedung pilot final.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Struktur
 
-## Deploy on Vercel
+```
+src/
+  app/
+    layout.tsx            # font, metadata, lang="id", skip link
+    page.tsx              # landing
+    (app)/                # shell untuk halaman kerja
+      layout.tsx
+      peta/page.tsx
+      booking-saya/page.tsx
+      masuk/page.tsx
+  components/             # floor plan, status chip, nav, footer, form
+  lib/
+    pilot-data.ts         # data demo deterministik
+    cn.ts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pengungkapan AI
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Claude, Gemini, dan DeepSeek dipakai sebagai asisten. Setiap keputusan desain dan
+kode perlu direview dan bisa dijelaskan oleh anggota tim.
