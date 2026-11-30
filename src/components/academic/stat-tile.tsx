@@ -22,22 +22,22 @@ export function StatTile({
   tone?: keyof typeof tones;
 }) {
   return (
-    <article className="card-soft min-w-0 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-sm font-medium text-ink-500">{label}</p>
+    <article className="card-soft min-w-0 p-3.5 sm:p-4">
+      <div className="flex items-start justify-between gap-2 sm:gap-3">
+        <p className="text-xs font-medium text-ink-500 sm:text-sm">{label}</p>
         <span
           className={cn(
-            "grid size-9 shrink-0 place-items-center rounded-full",
+            "grid size-8 shrink-0 place-items-center rounded-full sm:size-9",
             tones[tone],
           )}
         >
           <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
         </span>
       </div>
-      <p className="mt-2 font-display text-2xl font-extrabold tracking-tight text-ink-900">
+      <p className="mt-2 break-words font-display text-lg font-extrabold tracking-tight tabular-nums text-ink-900 sm:text-2xl">
         {value}
       </p>
-      {hint ? <p className="mt-1 text-xs text-ink-500">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-xs leading-snug text-ink-500">{hint}</p> : null}
     </article>
   );
 }

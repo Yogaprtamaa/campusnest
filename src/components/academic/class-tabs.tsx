@@ -234,7 +234,7 @@ export function ClassTabs({
       <div
         role="tablist"
         aria-label="Bagian kelas"
-        className="flex flex-wrap gap-1.5"
+        className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0"
       >
         {tabs.map((tab) => (
           <button
@@ -249,10 +249,10 @@ export function ClassTabs({
               setNotice(null);
             }}
             className={cn(
-              "shrink-0 rounded-pill px-3.5 py-2 text-xs font-semibold transition-colors",
+              "min-h-10 shrink-0 rounded-pill px-4 py-2 text-xs font-semibold transition-colors",
               active === tab
-                ? "bg-brand-700 text-cream-50"
-                : "bg-surface text-ink-700 shadow-card hover:bg-mist-100",
+                ? "bg-brand-600 text-white"
+                : "border border-border bg-surface text-ink-700 shadow-card hover:bg-brand-100 hover:text-brand-600",
             )}
           >
             {tab}
@@ -278,7 +278,7 @@ export function ClassTabs({
         {active === "Ringkasan" ? (
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
             <div className="min-w-0 space-y-5">
-              <div className="grid grid-cols-3 gap-2 sm:gap-4">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4">
                 <SummaryStat
                   icon={BookOpen}
                   label="Progres materi"
@@ -693,8 +693,8 @@ export function ClassTabs({
               </span>
             </div>
 
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[480px] text-left text-sm">
+            <div className="mt-4 -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+              <table className="w-full min-w-[420px] text-left text-sm">
                 <caption className="sr-only">
                   Komponen nilai {course.name}
                 </caption>
@@ -783,15 +783,17 @@ function SummaryStat({
   hint: string;
 }) {
   return (
-    <article className="card-soft min-w-0 p-3 sm:p-4">
-      <span className="grid size-9 place-items-center rounded-full bg-mist-50 text-lilac-600">
+    <article className="card-soft flex min-w-0 items-center gap-3 p-3.5 sm:block sm:p-4">
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-600">
         <Icon className="size-4" strokeWidth={2} aria-hidden="true" />
       </span>
-      <p className="mt-2 text-sm text-ink-500">{label}</p>
-      <p className="font-display text-xl font-extrabold text-ink-900">
-        {value}
-      </p>
-      <p className="mt-0.5 text-xs text-ink-500">{hint}</p>
+      <div className="min-w-0 flex-1 sm:mt-2">
+        <p className="text-xs text-ink-500 sm:text-sm">{label}</p>
+        <p className="font-display text-lg font-extrabold tabular-nums text-ink-900 sm:text-xl">
+          {value}
+        </p>
+        <p className="mt-0.5 text-xs text-ink-500">{hint}</p>
+      </div>
     </article>
   );
 }

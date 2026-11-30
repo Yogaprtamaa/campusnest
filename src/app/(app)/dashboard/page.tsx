@@ -1,6 +1,8 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Award,
+  BadgeCheck,
   Check,
   ClipboardList,
   Clock3,
@@ -18,9 +20,10 @@ import {
 } from "@/components/illustrations";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { newsArticles } from "@/lib/news-data";
 import { rooms } from "@/lib/pilot-data";
 import {
-  announcements,
+  certificates,
   currentCourses,
   formatRupiah,
   invoices,
@@ -30,7 +33,8 @@ import {
 
 export const metadata = {
   title: "Dashboard",
-  description: "Ringkasan kelas, tugas, booking, dan aktivitas hari ini.",
+  description:
+    "Ringkasan kelas, tugas, sertifikat, booking, dan aktivitas hari ini.",
 };
 
 const roomTypes = [
@@ -116,6 +120,10 @@ export default function DashboardPage() {
   const attendance = Math.round(
     (currentClass.attended / currentClass.totalSessions) * 100,
   );
+  const verifiedCertificates = certificates.filter(
+    (certificate) => certificate.status === "verified",
+  ).length;
+  const latestCertificates = certificates.slice(0, 3);
 
   return (
     <div className="pb-4">
@@ -140,28 +148,28 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="grid min-w-0 grid-cols-3 gap-2 sm:gap-3">
+        <div className="no-scrollbar -mx-4 flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
           {roomTypes.map((type) => (
             <Link
               key={type.title}
               href="/peta"
-              className="card-soft group min-w-0 p-2.5 transition-shadow hover:shadow-float sm:p-3"
+              className="card-soft group w-[200px] shrink-0 snap-start p-3 transition-shadow hover:shadow-float sm:w-auto sm:min-w-0"
             >
               <RoomIllustration variant={type.variant} />
               <div className="mt-2.5 flex items-start justify-between gap-1.5">
                 <div className="min-w-0">
-                  <h3 className="font-display text-xs font-bold text-ink-900 sm:text-sm">
+                  <h3 className="font-display text-sm font-bold text-ink-900">
                     {type.title}
                   </h3>
                   <p className="text-xs text-ink-500">
                     {type.count} ruangan
                   </p>
-                  <p className="mt-0.5 hidden text-xs text-ink-500 sm:block">
+                  <p className="mt-0.5 text-xs text-ink-500">
                     {type.note}
                   </p>
                 </div>
                 <ArrowUpRight
-                  className="hidden size-4 shrink-0 text-ink-500 transition-colors group-hover:text-brand-700 sm:block"
+                  className="size-4 shrink-0 text-ink-500 transition-colors group-hover:text-brand-600"
                   aria-hidden="true"
                 />
               </div>
@@ -210,6 +218,81 @@ export default function DashboardPage() {
           }
           tone="peach"
         />
+      </section>
+
+      <section
+        aria-label="Sertifikat"
+        className="card-soft mt-6 grid gap-5 p-5 sm:p-6 lg:grid-cols-[1.1fr_1fr] lg:items-center"
+      >
+        <div className="min-w-0">
+          <p className="type-eyebrow text-brand-700">Dokumen akademik</p>
+          <h2 className="type-h2 mt-1.5 text-ink-900">
+            {certificates.length} sertifikat, {verifiedCertificates}{" "}
+            terverifikasi
+          </h2>
+          <p className="type-body mt-2 max-w-md text-ink-500">
+            Kompetensi, pelatihan, prestasi, dan organisasi yang sudah dicatat
+            prodi. Yang terverifikasi otomatis masuk draf SKPI saat kamu lulus.
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <ButtonLink href="/akademik/sertifikat" size="sm">
+              <Award className="size-4" aria-hidden="true" />
+              Lihat semua sertifikat
+            </ButtonLink>
+            <span className="text-xs text-ink-500">
+              Terbaru: {latestCertificates[0].title} ·{" "}
+              {latestCertificates[0].dateLabel}
+            </span>
+          </div>
+        </div>
+
+        <ul className="grid gap-2">
+          {latestCertificates.map((certificate) => {
+            const verified = certificate.status === "verified";
+            const StatusIcon = verified ? BadgeCheck : Clock3;
+
+            return (
+              <li key={certificate.id}>
+                <Link
+                  href="/akademik/sertifikat"
+                  className="flex flex-wrap items-center gap-3 rounded-2xl bg-surface-soft p-3 transition-colors hover:bg-mist-100 sm:flex-nowrap"
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface text-brand-700 shadow-card">
+                    <Award
+                      className="size-4"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-ink-900">
+                      {certificate.title}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-ink-500">
+                      {certificate.kind} · {certificate.issuer} ·{" "}
+                      {certificate.dateLabel}
+                    </span>
+                  </span>
+                  <span
+                    className={cn(
+                      "inline-flex shrink-0 items-center gap-1 rounded-pill px-2 py-1 text-xs font-semibold",
+                      verified
+                        ? "bg-mint-100 text-brand-900"
+                        : "bg-sun-100 text-brand-900",
+                    )}
+                  >
+                    <StatusIcon
+                      className="size-3.5"
+                      strokeWidth={2.2}
+                      aria-hidden="true"
+                    />
+                    {verified ? "Terverifikasi" : "Menunggu"}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section
@@ -369,8 +452,8 @@ export default function DashboardPage() {
 
       <div className="mt-6 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
-          <article className="card-soft flex items-center gap-4 p-5">
-            <TrophyIllustration className="size-20 shrink-0" />
+          <article className="card-soft flex flex-col items-start gap-3 p-5 sm:flex-row sm:items-center sm:gap-4">
+            <TrophyIllustration className="size-16 shrink-0 sm:size-20" />
             <div>
               <h2 className="type-h3 text-ink-900">
                 2 pengajuan menunggu review
@@ -418,24 +501,38 @@ export default function DashboardPage() {
           </article>
 
           <article className="card-soft p-5">
-            <div className="flex items-center gap-2">
-              <span className="grid size-8 place-items-center rounded-full bg-sun-100 text-brand-900">
-                <Megaphone className="size-4" aria-hidden="true" />
-              </span>
-              <h2 className="type-h3 text-ink-900">Info kampus</h2>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="grid size-8 place-items-center rounded-full bg-brand-100 text-brand-600">
+                  <Megaphone className="size-4" aria-hidden="true" />
+                </span>
+                <h2 className="type-h3 text-ink-900">Berita kampus</h2>
+              </div>
+              <Link
+                href="/berita"
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-brand-600 hover:underline"
+              >
+                Semua
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
             </div>
             <ul className="mt-3 space-y-3">
-              {announcements.map((announcement) => (
+              {newsArticles.slice(0, 3).map((article) => (
                 <li
-                  key={announcement.id}
-                  className="border-l-2 border-mist-200 pl-3"
+                  key={article.slug}
+                  className="border-l-2 border-brand-200 pl-3"
                 >
-                  <p className="text-sm font-semibold leading-snug text-ink-900">
-                    {announcement.title}
-                  </p>
-                  <p className="mt-0.5 text-xs text-ink-500">
-                    {announcement.source} · {announcement.date}
-                  </p>
+                  <Link
+                    href={`/berita/${article.slug}`}
+                    className="group block"
+                  >
+                    <p className="text-sm font-semibold leading-snug text-ink-900 group-hover:text-brand-600">
+                      {article.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-ink-500">
+                      {article.category} · {article.dateLabel}
+                    </p>
+                  </Link>
                 </li>
               ))}
             </ul>

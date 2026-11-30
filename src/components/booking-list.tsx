@@ -72,12 +72,12 @@ const statusConfig: Record<
   pending: {
     label: "Pending",
     Icon: Clock,
-    tone: "border-status-pending bg-cream-100 text-brand-900",
+    tone: "border-status-pending bg-sun-100 text-ink-900",
   },
   approved: {
     label: "Disetujui",
     Icon: Check,
-    tone: "border-brand-500 bg-brand-100 text-brand-900",
+    tone: "border-brand-600 bg-brand-100 text-brand-900",
   },
   rejected: {
     label: "Ditolak",

@@ -688,6 +688,109 @@ export const announcements = [
   },
 ];
 
+export type CertificateKind =
+  | "Kompetensi"
+  | "Pelatihan"
+  | "Prestasi"
+  | "Organisasi";
+
+export type CertificateStatus = "verified" | "pending";
+
+export type Certificate = {
+  id: string;
+  title: string;
+  kind: CertificateKind;
+  issuer: string;
+  date: string;
+  dateLabel: string;
+  credentialId: string;
+  status: CertificateStatus;
+  summary: string;
+};
+
+export const certificateKinds: CertificateKind[] = [
+  "Kompetensi",
+  "Pelatihan",
+  "Prestasi",
+  "Organisasi",
+];
+
+/** Diurutkan dari yang terbaru. */
+export const certificates: Certificate[] = [
+  {
+    id: "cert-06",
+    title: "Junior Web Developer",
+    kind: "Kompetensi",
+    issuer: "BNSP",
+    date: "2026-11-12",
+    dateLabel: "12 Nov 2026",
+    credentialId: "BNSP-JWD-2026-0412",
+    status: "verified",
+    summary:
+      "Uji kompetensi pemrograman web: HTML, CSS, JavaScript, dan aksesibilitas dasar.",
+  },
+  {
+    id: "cert-05",
+    title: "Peringkat 2 Competitive Programming",
+    kind: "Prestasi",
+    issuer: "ITB Programming Contest 2026",
+    date: "2026-10-18",
+    dateLabel: "18 Okt 2026",
+    credentialId: "ITBPC-2026-014",
+    status: "verified",
+    summary:
+      "Tim tiga orang, kategori mahasiswa. Menyelesaikan 7 dari 9 soal dalam 5 jam.",
+  },
+  {
+    id: "cert-04",
+    title: "Cloud Fundamentals",
+    kind: "Pelatihan",
+    issuer: "AWS Academy",
+    date: "2026-08-30",
+    dateLabel: "30 Agu 2026",
+    credentialId: "AWS-CF-2026-7781",
+    status: "verified",
+    summary:
+      "40 jam pelatihan daring: model layanan cloud, keamanan dasar, dan biaya.",
+  },
+  {
+    id: "cert-03",
+    title: "Anggota Aktif Himpunan Informatika",
+    kind: "Organisasi",
+    issuer: "HMIF ITB",
+    date: "2026-06-20",
+    dateLabel: "20 Jun 2026",
+    credentialId: "HMIF-2026-0311",
+    status: "pending",
+    summary:
+      "Kepengurusan 2025/2026, divisi akademik dan pengembangan minat.",
+  },
+  {
+    id: "cert-02",
+    title: "Sertifikasi Laboratorium Basis Data",
+    kind: "Kompetensi",
+    issuer: "Laboratorium Informatika ITB",
+    date: "2026-03-18",
+    dateLabel: "18 Mar 2026",
+    credentialId: "LAB-DB-2026-0092",
+    status: "verified",
+    summary:
+      "Kelayakan penggunaan laboratorium: prosedur keselamatan kerja dan administrasi server.",
+  },
+  {
+    id: "cert-01",
+    title: "UI/UX Design Sprint",
+    kind: "Pelatihan",
+    issuer: "GDGoC ITB",
+    date: "2025-12-07",
+    dateLabel: "7 Des 2025",
+    credentialId: "GDG-UIUX-2025-044",
+    status: "verified",
+    summary:
+      "Design sprint lima hari: riset pengguna, wireframe, dan uji kegunaan.",
+  },
+];
+
 export function formatRupiah(value: number) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",

@@ -149,7 +149,7 @@ export default function JadwalPage() {
         </div>
         <Link
           href="/peta"
-          className="inline-flex items-center gap-1.5 rounded-pill bg-action px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-action-hover"
+          className="inline-flex items-center gap-1.5 rounded-pill bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
         >
           Cari ruangan
           <ArrowUpRight className="size-3.5" aria-hidden="true" />

@@ -60,21 +60,21 @@ export default function KelasPage() {
         </div>
 
         <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-          <div className="rounded-2xl bg-mist-50 px-3 py-3">
-            <p className="text-xs text-ink-500">Mata kuliah</p>
-            <p className="mt-1 font-display text-xl font-extrabold text-ink-900">
+          <div className="flex flex-col justify-between rounded-2xl bg-mist-50 p-2.5 sm:p-3">
+            <p className="text-xs leading-tight text-ink-500">Mata kuliah</p>
+            <p className="mt-1.5 font-display text-lg font-extrabold tabular-nums text-ink-900 sm:text-xl">
               {currentCourses.length}
             </p>
           </div>
-          <div className="rounded-2xl bg-mint-50 px-3 py-3">
-            <p className="text-xs text-ink-500">Rata-rata presensi</p>
-            <p className="mt-1 font-display text-xl font-extrabold text-ink-900">
+          <div className="flex flex-col justify-between rounded-2xl bg-mint-50 p-2.5 sm:p-3">
+            <p className="text-xs leading-tight text-ink-500">Presensi</p>
+            <p className="mt-1.5 font-display text-lg font-extrabold tabular-nums text-ink-900 sm:text-xl">
               {attendance}%
             </p>
           </div>
-          <div className="rounded-2xl bg-sun-100 px-3 py-3">
-            <p className="text-xs text-brand-900">Tugas aktif</p>
-            <p className="mt-1 font-display text-xl font-extrabold text-ink-900">
+          <div className="flex flex-col justify-between rounded-2xl bg-sun-100 p-2.5 sm:p-3">
+            <p className="text-xs leading-tight text-brand-900">Tugas aktif</p>
+            <p className="mt-1.5 font-display text-lg font-extrabold tabular-nums text-ink-900 sm:text-xl">
               {pending}
             </p>
           </div>

@@ -1,64 +1,81 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-900: #083d2b;
-  --color-brand-700: #0e5c40;
-  --color-brand-500: #1f8a5f;
-  --color-brand-100: #d9f0e4;
+  /* Paramadina Blue brand scale (color-palette.md) */
+  --color-brand-900: #0a3e5e;
+  --color-brand-800: #0a3e5e;
+  --color-brand-700: #0e517a;
+  --color-brand-600: #126395;
+  --color-brand-500: #1b7bb3;
+  --color-brand-200: #d1e5f3;
+  --color-brand-100: #eaf3f9;
+  --color-on-brand-soft: #d9edf9;
+  --color-on-brand-muted: #c7e3f5;
 
-  --color-cream-50: #fffbea;
-  --color-cream-100: #fff3c4;
+  /* Surfaces & canvas */
+  --color-surface: #ffffff;
+  --color-canvas: #f6f8fa;
+  --color-surface-input: #f5f8fa;
+  --color-surface-muted: #f4f7fa;
+  --color-surface-soft: #f5f8fa;
+  --color-cream-50: #f6f8fa;
+  --color-cream-100: #eaf3f9;
 
-  --color-action: #d93a10;
-  --color-action-hover: #b32e0b;
-  --color-action-bright: #ff4a1c;
+  /* Borders & dividers */
+  --color-border: #e1e9ef;
+  --color-line: #e1e9ef;
 
-  --color-accent-yellow: #ffd60a;
-  --color-accent-mint: #8edccb;
+  /* Ink / typography */
+  --color-ink-900: #142f40;
+  --color-ink-700: #2b4557;
+  --color-ink-600: #657887;
+  --color-ink-500: #657887;
+  --color-ink-muted: #778895;
 
-  --color-indigo-900: #1b1464;
-  --color-ink-700: #2e2e3f;
-  --color-ink-500: #5b5b70;
-  --color-line: #e4dcb8;
+  /* Harmonized soft blue tints & supporting accents */
+  --color-indigo-900: #126395;
+  --color-mist-50: #f4f7fa;
+  --color-mist-100: #eaf3f9;
+  --color-mist-200: #d1e5f3;
+  --color-mint-50: #eff8fc;
+  --color-mint-100: #e2f2fa;
+  --color-mint-200: #c7e3f5;
+  --color-lilac-500: #1b7bb3;
+  --color-lilac-600: #126395;
+  --color-accent-mint: #7eb6d9;
 
-  --color-status-empty: #1f8a5f;
-  --color-status-pending: #ffd60a;
-  --color-status-booked: #d93a10;
-  --color-status-off: #9a9aa8;
+  /* Semantic statuses (harmonized with cool slate-blue) */
+  --color-action: #c53030;
+  --color-action-hover: #9b2226;
+  --color-action-bright: #dc2626;
+  --color-accent-yellow: #eab308;
+  --color-peach-100: #fdecec;
+  --color-sun-100: #fef5d4;
+
+  --color-status-empty: #15805a;
+  --color-status-pending: #d99a08;
+  --color-status-booked: #c53030;
+  --color-status-off: #778895;
 
   --font-display: var(--font-display-family), system-ui, sans-serif;
   --font-sans: var(--font-sans-family), system-ui, sans-serif;
 
   --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 28px;
-  --radius-xl: 36px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
   --radius-pill: 999px;
 
-  --color-surface: #ffffff;
-  --color-surface-soft: #fbfaff;
-  --color-mist-50: #f6f4ff;
-  --color-mist-100: #ece9ff;
-  --color-mist-200: #dcd6ff;
-  --color-mint-50: #effaf4;
-  --color-mint-100: #ddf6ea;
-  --color-mint-200: #c3eedd;
-  --color-lilac-500: #8b7cf6;
-  --color-lilac-600: #6d5ae6;
-  --color-peach-100: #ffe9de;
-  --color-sun-100: #fff4cc;
-  --color-ink-900: #17172b;
-
-  --shadow-soft: 0 18px 50px -28px rgba(27, 20, 100, 0.28);
-  --shadow-card: 0 12px 32px -20px rgba(27, 20, 100, 0.24);
-  --shadow-float: 0 24px 60px -30px rgba(27, 20, 100, 0.32);
+  --shadow-soft: 0 12px 32px -20px rgba(20, 47, 64, 0.14);
+  --shadow-card: 0 4px 16px -8px rgba(20, 47, 64, 0.08);
+  --shadow-float: 0 14px 36px -18px rgba(20, 47, 64, 0.18);
 }
 
 @layer base {
   *,
   ::before,
   ::after {
-    border-color: var(--color-line);
+    border-color: var(--color-border);
   }
 
   html {
@@ -66,23 +83,23 @@
   }
 
   body {
-    background-color: var(--color-cream-50);
+    background-color: var(--color-canvas);
     color: var(--color-ink-700);
     font-family: var(--font-sans);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-indigo-900);
+    outline: 2px solid var(--color-brand-600);
     outline-offset: 2px;
   }
 
   [data-tone="dark"] :focus-visible {
-    outline-color: var(--color-accent-yellow);
+    outline-color: var(--color-on-brand-soft);
   }
 
   ::selection {
-    background: var(--color-accent-yellow);
-    color: var(--color-brand-900);
+    background: var(--color-brand-100);
+    color: var(--color-ink-900);
   }
 }
 
@@ -145,28 +162,12 @@
   }
 
   .bg-aurora {
-    background-color: var(--color-cream-50);
-    background-image:
-      radial-gradient(
-        1100px 620px at -5% -10%,
-        var(--color-mist-200) 0%,
-        transparent 62%
-      ),
-      radial-gradient(
-        980px 620px at 105% 0%,
-        var(--color-mint-200) 0%,
-        transparent 58%
-      ),
-      radial-gradient(
-        820px 520px at 20% 110%,
-        var(--color-mist-100) 0%,
-        transparent 62%
-      );
+    background-color: var(--color-canvas);
   }
 
   .card-soft {
     background-color: var(--color-surface);
-    border: 1px solid rgba(27, 20, 100, 0.06);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
   }
@@ -181,18 +182,18 @@
 
   .swatch-empty {
     background-color: var(--color-brand-100);
-    border: 2px solid var(--color-brand-500);
+    border: 2px solid var(--color-brand-600);
   }
 
   .swatch-pending {
-    background-color: var(--color-cream-100);
-    background-image: radial-gradient(var(--color-brand-900) 1px, transparent 1.2px);
+    background-color: var(--color-sun-100);
+    background-image: radial-gradient(var(--color-ink-900) 1px, transparent 1.2px);
     background-size: 5px 5px;
     border: 2px solid var(--color-status-pending);
   }
 
   .swatch-booked {
-    background-color: var(--color-cream-50);
+    background-color: var(--color-peach-100);
     background-image: repeating-linear-gradient(
       45deg,
       var(--color-action) 0 1.5px,
@@ -202,7 +203,7 @@
   }
 
   .swatch-off {
-    background-color: var(--color-cream-50);
+    background-color: var(--color-surface-muted);
     border: 2px dashed var(--color-status-off);
   }
 }

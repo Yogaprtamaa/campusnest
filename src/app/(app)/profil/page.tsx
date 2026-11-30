@@ -1,7 +1,10 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Award,
+  BadgeCheck,
   CalendarDays,
+  Clock,
   GraduationCap,
   Mail,
   MapPin,
@@ -11,7 +14,7 @@ import {
 } from "lucide-react";
 import { AvatarIllustration } from "@/components/illustrations";
 import { ButtonLink } from "@/components/ui/button";
-import { student } from "@/lib/student-data";
+import { certificates, student } from "@/lib/student-data";
 
 export const metadata = {
   title: "Profil Mahasiswa",
@@ -132,6 +135,69 @@ export default function ProfilPage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="card-soft p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="type-h3 text-ink-900">Sertifikat</h3>
+            <p className="mt-0.5 text-xs text-ink-500">
+              {certificates.length} dokumen ·{" "}
+              {
+                certificates.filter(
+                  (certificate) => certificate.status === "verified",
+                ).length
+              }{" "}
+              terverifikasi
+            </p>
+          </div>
+          <Link
+            href="/akademik/sertifikat"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+          >
+            Lihat semua
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {certificates.slice(0, 2).map((certificate) => {
+            const verified = certificate.status === "verified";
+            const StatusIcon = verified ? BadgeCheck : Clock;
+
+            return (
+              <li key={certificate.id}>
+                <Link
+                  href="/akademik/sertifikat"
+                  className="flex items-start gap-3 rounded-2xl bg-surface-soft p-3 transition-colors hover:bg-mist-100"
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface text-brand-700 shadow-card">
+                    <Award
+                      className="size-4"
+                      strokeWidth={2}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-ink-900">
+                      {certificate.title}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-ink-500">
+                      {certificate.kind} · {certificate.issuer}
+                    </span>
+                    <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
+                      <StatusIcon
+                        className="size-3.5"
+                        strokeWidth={2.2}
+                        aria-hidden="true"
+                      />
+                      {verified ? "Terverifikasi" : "Menunggu verifikasi"}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className="card-soft flex flex-wrap items-center justify-between gap-3 p-5">

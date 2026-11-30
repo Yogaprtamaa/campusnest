@@ -81,16 +81,31 @@ export function TodayTimeline() {
         </p>
       </div>
 
-      <ol className="sr-only">
+      <ol className="mt-4 space-y-2.5 sm:sr-only">
         {bookings.map((booking) => (
-          <li key={booking.id}>
-            {formatTime(booking.start)}–{formatTime(booking.end)} WIB, Ruang{" "}
-            {booking.room}, {booking.title}.
+          <li
+            key={booking.id}
+            className={cn(
+              "flex items-center justify-between gap-3 rounded-xl border-l-4 px-3 py-2.5 text-xs font-semibold",
+              toneClass[booking.tone],
+            )}
+          >
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-ink-900">
+                {booking.title}
+              </p>
+              <p className="mt-0.5 tabular-nums text-ink-600">
+                {formatTime(booking.start)}–{formatTime(booking.end)} WIB
+              </p>
+            </div>
+            <span className="shrink-0 rounded-md bg-surface/90 px-2 py-1 font-bold tabular-nums text-ink-900">
+              Ruang {booking.room}
+            </span>
           </li>
         ))}
       </ol>
 
-      <div className="no-scrollbar mt-4 min-w-0 overflow-x-auto pb-1">
+      <div className="no-scrollbar mt-4 hidden min-w-0 overflow-x-auto pb-1 sm:block">
         <div aria-hidden="true" className="relative h-[280px] min-w-[720px]">
           <div className="grid grid-cols-9 text-xs font-semibold tabular-nums text-ink-500">
             {hours.map((hour) => (
@@ -138,7 +153,10 @@ export function TodayTimeline() {
       </div>
 
       <p className="mt-3 text-xs text-ink-500">
-        Geser untuk melihat jam lain. Data demo sintetis.
+        <span className="hidden sm:inline">
+          Geser untuk melihat jam lain.{" "}
+        </span>
+        Data demo sintetis.
       </p>
     </article>
   );

@@ -15,19 +15,20 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-pill font-semibold whitespace-nowrap transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-action text-white hover:bg-action-hover",
+  primary:
+    "bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800",
   secondary:
-    "border-2 border-brand-700 bg-transparent text-brand-700 hover:bg-brand-100",
-  light: "bg-surface text-brand-900 hover:bg-cream-100",
-  ghost: "text-brand-700 hover:underline",
+    "border-2 border-brand-600 bg-transparent text-brand-600 hover:bg-brand-100",
+  light: "bg-surface text-brand-600 hover:bg-brand-100",
+  ghost: "text-brand-600 hover:text-brand-700 hover:underline",
   "outline-light":
-    "border-2 border-cream-50/70 text-cream-50 hover:bg-cream-50 hover:text-brand-900",
-  destructive: "bg-ink-700 text-white hover:bg-ink-500",
+    "border-2 border-white/75 text-white hover:bg-white hover:text-brand-600",
+  destructive: "bg-action text-white hover:bg-action-hover",
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-12 px-6 text-base",
-  sm: "h-11 px-5 text-sm",
+  md: "h-12 px-5 text-sm sm:px-6 sm:text-base",
+  sm: "h-11 px-4 text-sm sm:px-5",
 };
 
 type ButtonProps = ComponentProps<"button"> & {

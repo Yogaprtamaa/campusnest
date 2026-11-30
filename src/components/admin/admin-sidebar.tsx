@@ -41,29 +41,29 @@ export function AdminSidebar() {
   const pending = krsRequests.filter((request) => request.status === "pending").length;
 
   return (
-    <aside className="fixed top-4 bottom-4 left-4 z-40 hidden w-[248px] flex-col rounded-[32px] border border-white/70 bg-surface p-4 shadow-soft lg:flex">
+    <aside className="fixed top-4 bottom-4 left-4 z-40 hidden w-[248px] flex-col rounded-[28px] border border-border bg-surface p-4 shadow-soft lg:flex">
       <Link
         href="/admin"
         className="flex items-center gap-2 rounded-md px-1 py-1"
         aria-label="CampusNest Admin, buka dashboard"
       >
-        <span className="grid size-10 place-items-center rounded-md bg-brand-700 text-cream-50">
+        <span className="grid size-10 place-items-center rounded-md bg-brand-600 text-white">
           <DoorOpen className="size-5" strokeWidth={2} aria-hidden="true" />
         </span>
         <span className="min-w-0">
-          <span className="block font-display text-lg leading-tight font-extrabold tracking-tight text-brand-900">
+          <span className="block font-display text-lg leading-tight font-extrabold tracking-tight text-ink-900">
             CampusNest
           </span>
           <span className="block text-xs font-semibold text-ink-500">Admin akademik</span>
         </span>
       </Link>
 
-      <div className="mt-4 rounded-2xl bg-brand-900 p-3 text-cream-50">
-        <p className="text-xs font-semibold tracking-[0.12em] text-cream-100 uppercase">
+      <div className="mt-4 rounded-2xl bg-brand-600 p-3 text-white">
+        <p className="text-xs font-semibold tracking-[0.12em] text-on-brand-muted uppercase">
           Periode aktif
         </p>
         <p className="mt-1 text-sm font-semibold">{adminProfile.period}</p>
-        <p className="mt-0.5 text-xs text-cream-100/80">
+        <p className="mt-0.5 text-xs text-on-brand-soft">
           KRS ditutup {adminProfile.krsDeadline}
         </p>
       </div>
@@ -83,14 +83,14 @@ export function AdminSidebar() {
                   className={cn(
                     "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold transition-colors",
                     active
-                      ? "bg-brand-100 text-brand-900"
-                      : "text-ink-700 hover:bg-surface-soft hover:text-brand-700",
+                      ? "bg-brand-100 text-brand-600"
+                      : "text-ink-600 hover:bg-surface-muted hover:text-brand-600",
                   )}
                 >
                   <Icon className="size-4.5 shrink-0" strokeWidth={2} aria-hidden="true" />
                   <span className="min-w-0 flex-1 truncate">{label}</span>
                   {href === "/admin/krs" && pending > 0 ? (
-                    <span className="grid min-w-6 place-items-center rounded-full bg-action px-1.5 py-0.5 text-xs font-bold tabular-nums text-white">
+                    <span className="grid min-w-6 place-items-center rounded-full bg-brand-600 px-1.5 py-0.5 text-xs font-bold tabular-nums text-white">
                       {pending}
                     </span>
                   ) : null}

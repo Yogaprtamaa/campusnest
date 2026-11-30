@@ -56,7 +56,12 @@ export function BookingDemoCard() {
           </strong>
           .
         </p>
-        <ButtonLink href="/peta" variant="secondary" size="sm" className="mt-3">
+        <ButtonLink
+          href="/peta"
+          variant="secondary"
+          size="sm"
+          className="mt-3 w-full sm:w-auto"
+        >
           Pilih 12.00–14.00
           <ArrowRight className="size-4" aria-hidden="true" />
         </ButtonLink>
@@ -64,7 +69,7 @@ export function BookingDemoCard() {
 
       <p className="mt-3 text-xs text-ink-500">
         Ditolak oleh constraint{" "}
-        <code className="rounded-sm bg-cream-100 px-1.5 py-0.5 font-mono">
+        <code className="break-all rounded-sm bg-cream-100 px-1.5 py-0.5 font-mono sm:break-normal">
           bookings_no_overlap
         </code>{" "}
         di PostgreSQL, bukan validasi di browser.

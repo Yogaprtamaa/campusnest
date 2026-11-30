@@ -79,7 +79,7 @@ export function PetaExplorer() {
             <div
               role="group"
               aria-label="Pilih lantai"
-              className="inline-flex rounded-pill border-2 border-brand-700 p-1"
+              className="grid w-full grid-cols-3 rounded-pill border-2 border-brand-600 p-1 sm:inline-flex sm:w-auto"
             >
               {floors.map((item) => (
                 <button
@@ -88,10 +88,10 @@ export function PetaExplorer() {
                   onClick={() => changeFloor(item)}
                   aria-pressed={floor === item}
                   className={cn(
-                    "min-h-11 min-w-12 rounded-pill px-3 text-sm font-semibold tabular-nums",
+                    "min-h-11 min-w-12 rounded-pill px-3 text-sm font-semibold tabular-nums transition-colors",
                     floor === item
-                      ? "bg-brand-700 text-cream-50"
-                      : "text-brand-700 hover:bg-brand-100",
+                      ? "bg-brand-600 text-white"
+                      : "text-brand-600 hover:bg-brand-100",
                   )}
                 >
                   Lt {item}
@@ -216,7 +216,9 @@ export function PetaExplorer() {
                       aria-pressed={active}
                       className={cn(
                         "flex w-full flex-col gap-2 px-4 py-3 text-left transition-colors",
-                        active ? "bg-mist-50" : "hover:bg-mist-50",
+                        active
+                          ? "border-l-4 border-brand-600 bg-brand-100/50 pl-3"
+                          : "hover:bg-mist-50",
                       )}
                     >
                       <div className="flex items-start justify-between gap-3">

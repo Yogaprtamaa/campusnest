@@ -76,15 +76,15 @@ const todoItems = [
 
 export default function HomePage() {
   return (
-    <div className="bg-aurora min-h-dvh">
+    <div className="bg-aurora min-h-dvh overflow-x-clip">
       <SiteHeader />
 
       <main id="konten">
         <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-pill border border-white/70 bg-surface px-3 py-1.5 text-xs font-semibold text-ink-700 shadow-card">
+            <p className="inline-flex items-center gap-2 rounded-pill border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink-700 shadow-card">
               <span
-                className="size-2 rounded-full bg-brand-500"
+                className="size-2 rounded-full bg-brand-600"
                 aria-hidden="true"
               />
               Prototipe STACK 2026 · GDGoC ITB
@@ -142,7 +142,7 @@ export default function HomePage() {
               />
               <StatusLegend className="mt-3" />
             </div>
-            <div className="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl border border-white/70 bg-surface p-3 shadow-float sm:flex">
+            <div className="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-float sm:flex">
               <span className="grid size-9 place-items-center rounded-full bg-mint-100 text-brand-700">
                 <Check className="size-4" strokeWidth={2.5} aria-hidden="true" />
               </span>
@@ -424,24 +424,24 @@ export default function HomePage() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 pb-14">
-          <div className="relative overflow-hidden rounded-xl bg-brand-900 p-6 text-cream-50 sm:p-10">
+          <div className="relative overflow-hidden rounded-xl bg-brand-600 p-6 text-white sm:p-10">
             <div
               aria-hidden="true"
               className="absolute -right-16 -top-20 size-64 rounded-full bg-brand-700/60 blur-2xl"
             />
             <div
               aria-hidden="true"
-              className="absolute -bottom-24 left-1/3 size-64 rounded-full bg-accent-yellow/20 blur-3xl"
+              className="absolute -bottom-24 left-1/3 size-64 rounded-full bg-on-brand-soft/15 blur-3xl"
             />
             <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
               <div>
-                <p className="type-eyebrow text-brand-100">
+                <p className="type-eyebrow text-on-brand-muted">
                   Mulai dari satu gedung
                 </p>
-                <h2 className="type-h2 mt-2 text-cream-50">
+                <h2 className="type-h2 mt-2 text-white">
                   Coba alur booking-nya sekarang.
                 </h2>
-                <p className="type-body mt-3 max-w-xl text-cream-100">
+                <p className="type-body mt-3 max-w-xl text-on-brand-soft">
                   Semua data di halaman ini sintetis. Tidak perlu akun untuk
                   melihat peta dan dashboard demo.
                 </p>

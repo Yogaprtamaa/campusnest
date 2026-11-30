@@ -1,15 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
+const display = localFont({
+  src: "./fonts/bricolage-grotesque.woff2",
+  weight: "200 800",
+  style: "normal",
   variable: "--font-display-family",
   display: "swap",
 });
 
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "./fonts/plus-jakarta-sans.woff2",
+  weight: "200 800",
+  style: "normal",
   variable: "--font-sans-family",
   display: "swap",
 });
@@ -24,7 +28,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#083d2b",
+  themeColor: "#126395",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,10 +38,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-cream-50 text-ink-700">
+      <body className="min-h-full overflow-x-clip bg-canvas text-ink-700">
         <a
           href="#konten"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-brand-900 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream-50"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-brand-600 focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
         >
           Lewati ke konten
         </a>

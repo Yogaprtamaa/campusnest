@@ -1,75 +1,64 @@
 # Brand — CampusNest
 
-Versi 0.3 (28 Nov 2026). Sumber kebenaran token: `src/app/globals.css`.
-Semua komponen memakai token, bukan hex langsung.
+Versi 0.4 (30 Nov 2026). Sumber kebenaran token: `src/app/globals.css` dan
+referensi palet di `color-palette.md`. Semua komponen memakai token, bukan hex
+langsung.
 
 ## Arah visual
 
-DNA awal dari PRD: hijau tua pekat, krim hangat, aksen oranye, headline tebal,
-bentuk blob, maskot. Di v0.2 arah itu dicampur dengan referensi dashboard pastel
-yang diminta pengguna: latar lavender–mint lembut, kartu putih membulat, bayangan
-halus, sidebar rail ikon, ilustrasi flat, sapaan personal ("Hai, Raya 👋").
-
-Yang diambil: palet hangat + pastel, kartu putih besar beradius, gradien aurora
-tipis di latar, ikon garis, ilustrasi flat sederhana.
+Di v0.4 palet diperbarui ke **Paramadina Blue** (satu keluarga biru-abu sejuk
+pada hue `202°–210°`): latar kanvas abu-biru terang (`#F6F8FA`), kartu putih
+bersih (`#FFFFFF`) dengan border halus (`#E1E9EF`), warna brand biru utama
+(`#126395`) dengan aksen biru lembut (`#EAF3F9`), dan tipografi slate gelap
+(`#142F40`).
 
 Yang tetap dijaga: status ruangan selalu punya ikon/pola, teks isi minimal 16px,
-tidak ada teks di bawah 12px, fokus keyboard jelas, kontras teks AA.
-
-### Tradeoff terhadap aturan PRD
-
-PRD v0.1 melarang soft shadow dan dekorasi di area kerja. Permintaan pengguna
-secara eksplisit menginginkan gaya dashboard pastel dengan kartu berbayang, jadi
-aturan itu dilonggarkan **hanya untuk elevasi kartu dan latar aurora**. Yang tidak
-dilonggarkan: kontras, status berbasis ikon, ukuran teks, dan fokus keyboard.
-Dekorasi blob/maskot tetap hanya di landing, empty state, dan onboarding.
+tidak ada teks di bawah 12px, fokus keyboard jelas (`#126395`), kontras teks AA.
 
 ## Warna
 
+Referensi lengkap (RGB, HSL, rasio kontras WCAG, dan pemetaan UI) ada di
+`color-palette.md`.
+
 | Token | Hex | Pemakaian |
 | --- | --- | --- |
-| `brand-900` | `#083D2B` | Hero, footer, judul di atas krim |
-| `brand-700` | `#0E5C40` | Warna brand, navbar |
-| `brand-500` | `#1F8A5F` | Status kosong, ikon, nomor langkah |
-| `brand-100` | `#D9F0E4` | Latar status kosong, chip |
-| `cream-50` | `#FFFBEA` | Latar halaman |
-| `cream-100` | `#FFF3C4` | Latar section, kartu sekunder |
-| `action` | `#D93A10` | Tombol primer (putih di atasnya ±4,6:1) |
-| `action-hover` | `#B32E0B` | Hover tombol, teks error di atas krim |
-| `action-bright` | `#FF4A1C` | Dekorasi/blok besar saja, bukan teks kecil |
-| `accent-yellow` | `#FFD60A` | Aksen, status pending, focus ring di latar gelap |
-| `accent-mint` | `#8EDCCB` | Aksen sekunder |
-| `indigo-900` | `#1B1464` | Focus ring, outline ruangan terpilih |
-| `ink-900` | `#17172B` | Judul dan teks utama |
-| `ink-700` | `#2E2E3F` | Teks isi |
-| `ink-500` | `#5B5B70` | Teks sekunder |
-| `line` | `#E4DCB8` | Border di atas krim |
-| `surface` | `#FFFFFF` | Kartu, panel, header |
-| `surface-soft` | `#FBFAFF` | Latar dalam kartu |
-| `mist-50` | `#F6F4FF` | Latar section pastel, baris tabel |
-| `mist-100` | `#ECE9FF` | Latar aurora, chip |
-| `mist-200` | `#DCD6FF` | Gradien aurora |
-| `mint-50` | `#EFFAF4` | Latar section pastel |
-| `mint-100` | `#DDF6EA` | Latar aurora, chip |
-| `mint-200` | `#C3EEDD` | Gradien aurora |
-| `lilac-500` | `#8B7CF6` | Aksen ikon, garis detail |
-| `lilac-600` | `#6D5AE6` | Aksen teks/ikon di latar terang |
-| `peach-100` | `#FFE9DE` | Latar error/banner |
-| `sun-100` | `#FFF4CC` | Latar chip pending |
-| `status-off` | `#9A9AA8` | Status nonaktif |
+| `brand-600` | `#126395` | Warna brand primer, hero banner, logo badge, tombol primer, menu aktif, ikon, tautan |
+| `brand-700` | `#0E517A` | Hover tombol/tautan primer, eyebrow & teks aksen kontras tinggi |
+| `brand-800` / `brand-900` | `#0A3E5E` | Active state primer, teks biru gelap di atas chip terang |
+| `brand-500` | `#1B7BB3` | Aksen medium, progress bar, garis fokus dekoratif |
+| `brand-200` | `#D1E5F3` | Hover border kartu & chip |
+| `brand-100` | `#EAF3F9` | Latar menu aktif, wadah ikon kategori & badge gedung, latar status kosong |
+| `on-brand-soft` | `#D9EDF9` | Subjudul terang di atas latar `brand-600` |
+| `on-brand-muted` | `#C7E3F5` | Eyebrow & keterangan di atas latar `brand-600` |
+| `surface` | `#FFFFFF` | Sidebar, topbar, kartu, panel |
+| `canvas` (`cream-50`) | `#F6F8FA` | Latar utama halaman |
+| `surface-input` / `surface-soft` | `#F5F8FA` | Latar kolom pencarian & tile dalam kartu |
+| `surface-muted` (`mist-50`) | `#F4F7FA` | Latar kartu info, header tabel, baris tabel |
+| `border` (`line`) | `#E1E9EF` | Garis pemisah sidebar, topbar, kartu, dan footer |
+| `ink-900` | `#142F40` | Judul dan teks utama |
+| `ink-700` | `#2B4557` | Teks isi |
+| `ink-600` / `ink-500` | `#657887` | Teks sekunder, label menu nonaktif, ikon |
+| `ink-muted` | `#778895` | Metadata, placeholder, caption, footer |
+| `action` | `#C53030` | Status terisi/ditolak/error, tombol destruktif (putih di atasnya 5,4:1) |
+| `action-hover` | `#9B2226` | Hover destruktif, teks error di atas latar terang |
+| `peach-100` | `#FDECEC` | Latar error/overdue/banner bentrok |
+| `sun-100` | `#FEF5D4` | Latar chip pending/peringatan |
+| `status-pending` | `#D99A08` | Border/aksen status pending |
+| `status-off` | `#778895` | Status nonaktif |
 
 **Status ruangan tidak boleh bergantung pada warna saja.**
 
 | Status | Warna | Pola/ikon |
 | --- | --- | --- |
-| Kosong | `brand-500` | Ikon centang |
-| Pending | `accent-yellow` | Pola titik + ikon jam |
-| Terisi | `action` | Arsir diagonal + ikon silang |
-| Nonaktif | `status-off` | Garis putus + ikon minus |
-| Dipilih | outline `indigo-900` 3px | Label "dipilih" |
+| Kosong | `brand-600` + `brand-100` | Ikon centang |
+| Pending | `status-pending` + `sun-100` | Pola titik + ikon jam |
+| Terisi | `action` + `peach-100` | Arsir diagonal + ikon silang |
+| Nonaktif | `status-off` + `surface-muted` | Garis putus + ikon minus |
+| Dipilih | outline `brand-600` 3px | Label "dipilih" |
 
-Catatan kontras: `action` di atas krim hanya 4,44:1, jadi teks oranye memakai
-`action-hover` (`#B32E0B`). Chip "Terisi" memakai `bg-action text-white` (4,60:1).
+Catatan kontras: `brand-600` (`#126395`) di atas `#FFFFFF` adalah 6,47:1 (AA)
+dan di atas `brand-100` (`#EAF3F9`) adalah 5,76:1 (AA). Chip "Terisi" memakai
+`bg-action text-white` (5,4:1).
 
 ## Tipografi
 
@@ -97,21 +86,20 @@ Aturan: body minimal 16px, tidak ada teks di bawah 12px, lebar baris maksimal
 ## Spacing, radius, elevasi
 
 - Spacing 4px: 4, 8, 12, 16, 24, 32, 48, 64, 96 (skala Tailwind default).
-- Radius: `sm` 8, `md` 16, `lg` 28, `xl` 36, `pill` 999.
-- Elevasi: `card-soft` = putih + border tipis `rgba(27,20,100,.06)` +
-  `shadow-card` (`0 12px 32px -20px rgba(27,20,100,.24)`). `shadow-soft` untuk
-  panel besar, `shadow-float` untuk elemen mengambang (chip, header).
-- Latar: `.bg-aurora` = krim + tiga radial gradient (`mist-200` kiri atas,
-  `mint-200` kanan atas, `mist-100` kiri bawah). Tanpa `background-attachment:
-  fixed` agar tidak janky di mobile.
+- Radius: `sm` 8, `md` 14, `lg` 20, `xl` 24, `pill` 999.
+- Elevasi: `card-soft` = putih (`#FFFFFF`) + border `#E1E9EF` +
+  `shadow-card` (`0 4px 16px -8px rgba(20,47,64,.08)`). `shadow-soft` untuk
+  panel besar, `shadow-float` untuk elemen mengambang (chip, kartu melayang).
+- Latar: `.bg-aurora` = kanvas bersih `#F6F8FA` (`var(--color-canvas)`).
 - Container maks 1200px (`max-w-6xl`), mobile-first dari 360px.
 
 ## Komponen
 
-- **Tombol:** primer `action` + teks putih, pill, tinggi 48px; sekunder outline
-  `brand-700` 2px; ghost teks `brand-700`; `light` untuk di atas latar gelap
-  (`bg-surface text-brand-900`); destruktif `ink-700`. State wajib: hover, focus,
-  active, disabled, loading.
+- **Tombol:** primer `brand-600` (`#126395`) + teks putih, hover `brand-700`
+  (`#0E517A`), pill, tinggi 48px; sekunder outline `brand-600` 2px; ghost teks
+  `brand-600`; `light` untuk di atas latar brand (`bg-surface text-brand-600`);
+  destruktif `action` (`#C53030`). State wajib: hover, focus, active, disabled,
+  loading.
 - **Input:** label selalu terlihat, tinggi 48px, border `line` 2px, radius `md`.
   Error: border `action` + ikon + pesan spesifik yang terhubung `aria-describedby`.
 - **Kartu ruangan:** nama + kode, lantai, kapasitas, maks 3 chip fasilitas, chip

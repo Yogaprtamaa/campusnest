@@ -5,6 +5,7 @@ const productLinks = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/akademik", label: "Akademik" },
   { href: "/kelas", label: "Kelas LMS" },
+  { href: "/berita", label: "Portal Berita" },
   { href: "/peta", label: "Peta ruangan" },
   { href: "/booking-saya", label: "Booking Saya" },
   { href: "/masuk", label: "Masuk" },

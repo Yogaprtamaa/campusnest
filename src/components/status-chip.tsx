@@ -13,12 +13,12 @@ export const statusChipConfig: Record<RoomStatus, StatusConfig> = {
   empty: {
     label: "Kosong",
     Icon: Check,
-    tone: "border-brand-500 bg-brand-100 text-brand-900",
+    tone: "border-brand-600 bg-brand-100 text-brand-900",
   },
   pending: {
     label: "Pending",
     Icon: Clock,
-    tone: "border-status-pending bg-cream-100 text-brand-900",
+    tone: "border-status-pending bg-sun-100 text-ink-900",
   },
   booked: {
     label: "Terisi",
@@ -28,7 +28,7 @@ export const statusChipConfig: Record<RoomStatus, StatusConfig> = {
   off: {
     label: "Nonaktif",
     Icon: Minus,
-    tone: "border-dashed border-status-off bg-cream-50 text-ink-500",
+    tone: "border-dashed border-status-off bg-surface-muted text-ink-600",
   },
 };
 

@@ -13,10 +13,10 @@ import {
 } from "@/lib/pilot-data";
 
 const fillClass: Record<RoomStatus, string> = {
-  empty: "fill-brand-100 stroke-brand-500",
-  pending: "fill-cream-100 stroke-status-pending",
-  booked: "fill-cream-50 stroke-action",
-  off: "fill-cream-50 stroke-status-off",
+  empty: "fill-brand-100 stroke-brand-600",
+  pending: "fill-sun-100 stroke-status-pending",
+  booked: "fill-peach-100 stroke-action",
+  off: "fill-surface-muted stroke-status-off",
 };
 
 function StatusGlyph({
@@ -84,12 +84,17 @@ function StatusGlyph({
 export function AmenityIcon({
   kind,
   className,
+  size = 24,
 }: {
   kind: AmenityKind;
   className?: string;
+  /** Ukuran intrinsik: wajib saat ikon ditanam di dalam SVG denah. */
+  size?: number;
 }) {
   return (
     <svg
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -172,6 +177,285 @@ export function FacilityLegend({
   );
 }
 
+/**
+ * Konteks luar gedung: jalan akses, trotoar, penyeberangan, jalur pejalan
+ * kaki, dan parkiran. Digambar di semua lantai supaya orang tahu harus lewat
+ * mana untuk sampai ke pintu selatan.
+ */
+function SiteContext() {
+  const carBays = Array.from({ length: 8 }, (_, index) => 44 + index * 43);
+  const motorBays = Array.from({ length: 8 }, (_, index) => 424 + index * 28);
+
+  return (
+    <g
+      role="group"
+      aria-label="Area luar gedung: parkiran, jalan akses, dan jalur pejalan kaki"
+    >
+      <title>Parkiran dan jalan akses</title>
+
+      {/* Plaza masuk dan drop-off */}
+      <rect
+        x="44"
+        y="586"
+        width="612"
+        height="44"
+        rx="8"
+        className="fill-cream-100 stroke-line"
+        fillOpacity={0.5}
+        strokeDasharray="7 5"
+        strokeWidth="1.2"
+      />
+      <text
+        x="60"
+        y="612"
+        className="fill-ink-500"
+        fontSize="8"
+        fontWeight="600"
+        letterSpacing="1.6"
+      >
+        PLAZA MASUK
+      </text>
+
+      {/* Jalan akses dua lajur */}
+      <rect
+        x="12"
+        y="634"
+        width="676"
+        height="44"
+        className="fill-status-off"
+        fillOpacity={0.45}
+      />
+      <line
+        x1="20"
+        y1="656"
+        x2="680"
+        y2="656"
+        className="stroke-cream-50"
+        strokeOpacity={0.9}
+        strokeWidth="2"
+        strokeDasharray="14 10"
+      />
+      <text
+        x="24"
+        y="650"
+        className="fill-cream-50"
+        fontSize="8"
+        fontWeight="600"
+        letterSpacing="1.6"
+      >
+        JALAN AKSES
+      </text>
+      <path
+        d="M600 646h26m-8-4 8 4-8 4"
+        fill="none"
+        className="stroke-cream-50"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeOpacity={0.9}
+      />
+      <path
+        d="M120 668h-26m8-4-8 4 8 4"
+        fill="none"
+        className="stroke-cream-50"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeOpacity={0.7}
+      />
+
+      {/* Zebra cross dari parkiran ke pintu selatan */}
+      {[0, 1, 2, 3].map((index) => (
+        <rect
+          key={index}
+          x="380"
+          y={636 + index * 10.5}
+          width="44"
+          height="6.5"
+          className="fill-cream-50"
+          opacity={0.95}
+        />
+      ))}
+
+      {/* Trotoar, dipotong di ramp masuk kendaraan */}
+      <rect
+        x="12"
+        y="678"
+        width="324"
+        height="18"
+        className="fill-cream-100"
+        fillOpacity={0.7}
+      />
+      <rect
+        x="368"
+        y="678"
+        width="320"
+        height="18"
+        className="fill-cream-100"
+        fillOpacity={0.7}
+      />
+      <path
+        d="M336 678v20m32-20v20"
+        className="stroke-ink-500/50"
+        strokeWidth="1.2"
+        strokeDasharray="4 3"
+        fill="none"
+      />
+      <path
+        d="M352 682v11m-4-4 4 4 4-4"
+        fill="none"
+        className="stroke-ink-500"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Jalur pejalan kaki dari parkiran ke zebra */}
+      <rect
+        x="392"
+        y="696"
+        width="24"
+        height="80"
+        rx="4"
+        className="fill-brand-100"
+        fillOpacity={0.6}
+      />
+      <path
+        d="M404 700v-16m-4 5 4-5 4 5"
+        fill="none"
+        className="stroke-brand-500"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <text
+        transform="rotate(-90 404 742)"
+        x="404"
+        y="742"
+        textAnchor="middle"
+        className="fill-brand-700"
+        fontSize="7.5"
+        fontWeight="700"
+        letterSpacing="1.4"
+      >
+        PEJALAN KAKI
+      </text>
+
+      {/* Parkiran mobil */}
+      <rect
+        x="44"
+        y="700"
+        width="344"
+        height="76"
+        rx="8"
+        className="fill-cream-50 stroke-line"
+        strokeWidth="1.2"
+      />
+      <text
+        x="56"
+        y="714"
+        className="fill-ink-700"
+        fontSize="8.5"
+        fontWeight="700"
+        letterSpacing="1.4"
+      >
+        PARKIRAN MOBIL · 8
+      </text>
+      {carBays.map((x, index) => (
+        <g key={x}>
+          <line
+            x1={x}
+            y1="722"
+            x2={x}
+            y2="772"
+            className="stroke-ink-500/35"
+            strokeWidth="1.2"
+            strokeDasharray="5 4"
+          />
+          {index < 5 ? (
+            <rect
+              x={x + 10}
+              y="730"
+              width={22}
+              height="34"
+              rx="6"
+              className="fill-brand-100 stroke-brand-500"
+              strokeWidth="1.2"
+            />
+          ) : (
+            <rect
+              x={x + 10}
+              y="730"
+              width="22"
+              height="34"
+              rx="6"
+              className="fill-cream-100 stroke-line"
+              strokeWidth="1.2"
+              strokeDasharray="4 3"
+            />
+          )}
+        </g>
+      ))}
+      <line
+        x1="388"
+        y1="722"
+        x2="388"
+        y2="772"
+        className="stroke-ink-500/35"
+        strokeWidth="1.2"
+        strokeDasharray="5 4"
+      />
+
+      {/* Parkiran motor */}
+      <rect
+        x="424"
+        y="700"
+        width="224"
+        height="60"
+        rx="8"
+        className="fill-cream-50 stroke-line"
+        strokeWidth="1.2"
+      />
+      <text
+        x="436"
+        y="714"
+        className="fill-ink-700"
+        fontSize="8.5"
+        fontWeight="700"
+        letterSpacing="1.4"
+      >
+        PARKIRAN MOTOR · 8
+      </text>
+      {motorBays.map((x, index) => (
+        <g key={x}>
+          <line
+            x1={x}
+            y1="722"
+            x2={x}
+            y2="754"
+            className="stroke-ink-500/35"
+            strokeWidth="1.2"
+            strokeDasharray="5 4"
+          />
+          <rect
+            x={x + 6}
+            y="728"
+            width="15"
+            height="22"
+            rx="4"
+            className={
+              index < 5
+                ? "fill-brand-100 stroke-brand-500"
+                : "fill-cream-100 stroke-line"
+            }
+            strokeWidth="1"
+          />
+        </g>
+      ))}
+    </g>
+  );
+}
+
 type FloorPlanProps = {
   rooms: Room[];
   floor: Floor;
@@ -203,9 +487,12 @@ export function FloorPlan({
   }
 
   return (
-    <div className={cn("overflow-x-auto", className)}>
+    <div className={cn("touch-pan-x overflow-x-auto", className)}>
+      <p className="mb-2 text-center text-xs text-ink-500 sm:hidden">
+        Geser denah ke kanan atau kiri untuk melihat seluruh lantai.
+      </p>
       <svg
-        viewBox={showTitle ? "0 0 700 660" : "0 52 700 608"}
+        viewBox={showTitle ? "0 0 700 796" : "0 52 700 744"}
         role={interactive ? "group" : "img"}
         aria-label={`Denah Labtek V lantai ${floor}, ${rooms.length} ruangan`}
         className="h-auto w-full min-w-[440px]"
@@ -254,8 +541,8 @@ export function FloorPlan({
               dx="0"
               dy="5"
               stdDeviation="5"
-              floodColor="#083d2b"
-              floodOpacity="0.14"
+              floodColor="#142F40"
+              floodOpacity="0.12"
             />
           </filter>
         </defs>
@@ -265,7 +552,7 @@ export function FloorPlan({
           x="12"
           y="64"
           width="676"
-          height="584"
+          height="720"
           rx="18"
           className="fill-cream-50 stroke-line"
           strokeWidth="1.5"
@@ -375,7 +662,7 @@ export function FloorPlan({
               })`}
               className="text-brand-700"
             >
-              <AmenityIcon kind={amenity.kind} className="size-[22px]" />
+              <AmenityIcon kind={amenity.kind} size={22} />
             </g>
             <text
               x={amenity.x + amenity.size / 2}
@@ -508,6 +795,8 @@ export function FloorPlan({
           );
         })}
 
+        <SiteContext />
+
         {/* Pintu masuk */}
         <g aria-hidden="true">
           <text
@@ -545,9 +834,16 @@ export function FloorPlan({
             strokeWidth="1.5"
             strokeLinecap="round"
           />
-          <g transform="translate(455 598)">
-            <g className="text-brand-700">
-              <AmenityIcon kind="akses" className="size-[22px]" />
+          <g>
+            <circle
+              cx="466"
+              cy="604"
+              r="14"
+              className="fill-surface stroke-line"
+              strokeWidth="1.2"
+            />
+            <g transform="translate(455 593)" className="text-brand-700">
+              <AmenityIcon kind="akses" size={22} />
             </g>
           </g>
 

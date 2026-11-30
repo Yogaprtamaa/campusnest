@@ -14,8 +14,8 @@ export function Logo({
         className={cn(
           "grid size-9 place-items-center rounded-sm",
           tone === "light"
-            ? "bg-brand-700 text-cream-50"
-            : "bg-cream-50 text-brand-900",
+            ? "bg-brand-600 text-white"
+            : "bg-white text-brand-600",
         )}
       >
         <DoorOpen className="size-5" strokeWidth={2} aria-hidden="true" />
@@ -23,7 +23,7 @@ export function Logo({
       <span
         className={cn(
           "font-display text-lg font-extrabold tracking-tight",
-          tone === "light" ? "text-brand-900" : "text-cream-50",
+          tone === "light" ? "text-ink-900" : "text-white",
         )}
       >
         CampusNest

@@ -33,7 +33,7 @@ halamannya belum), PMB, dan seluruh modul lanjutan. Semua data berasal dari
 | Aspek | Kondisi |
 | --- | --- |
 | Stack | Next.js 16.4.6 (App Router), React 19, Tailwind v4, TypeScript |
-| Route | 14 halaman (`/`, `/masuk`, `/dashboard`, `/akademik/*`, `/kelas/*`, `/jadwal`, `/keuangan`, `/profil`, `/peta`, `/booking-saya`) |
+| Route | 15 halaman (`/`, `/masuk`, `/dashboard`, `/akademik/*`, `/kelas/*`, `/jadwal`, `/keuangan`, `/profil`, `/peta`, `/booking-saya`) |
 | Komponen | 48 file di `src`, 11 di antaranya client component |
 | Data | 3 file sintetis: `student-data.ts`, `pilot-data.ts`, `admin-data.ts` |
 | Database | Belum ada. Tidak ada `.env`, tidak ada Supabase client |
@@ -82,6 +82,7 @@ halamannya belum), PMB, dan seluruh modul lanjutan. Semua data berasal dari
 | KRS | ✅ simulasi | Tambah/hapus MK, batas SKS, prasyarat, bentrok, kuota, ajukan ke PA, terkunci |
 | KHS | ✅ tampilan | 4 semester, IPS per semester, pilih semester |
 | Transkrip | ✅ hitung | IPK dihitung dari `gradePoints`, predikat kelulusan |
+| Sertifikat | ✅ tampilan | `/akademik/sertifikat`, 6 dokumen (kompetensi, pelatihan, prestasi, organisasi), status verifikasi |
 | Kartu ujian | ❌ | Belum ada |
 
 ### 3.3 Modul lain di dokumen studi
@@ -90,7 +91,7 @@ halamannya belum), PMB, dan seluruh modul lanjutan. Semua data berasal dari
 | --- | --- | --- |
 | PMB (penerimaan) | ❌ 0% | Tidak ada landing, form, upload, seleksi, atau daftar ulang |
 | Keuangan mahasiswa | ⚠️ 55% | Tagihan, riwayat, 3 metode, mock payment; belum ada tarif, denda, beasiswa, VA nyata, rekonsiliasi |
-| Kemahasiswaan | ❌ | Tidak ada aktivitas, prestasi, cuti, SKPI, surat |
+| Kemahasiswaan | ⚠️ 15% | Sertifikat & prestasi tercatat di `/akademik/sertifikat`; belum ada aktivitas, cuti, SKPI resmi, surat |
 | Tugas akhir & kelulusan | ❌ | Hanya muncul sebagai mata kuliah "Tugas Akhir I" |
 | CBT | ❌ | Belum ada |
 | Kepegawaian & dosen | ❌ | Belum ada |
@@ -101,7 +102,7 @@ halamannya belum), PMB, dan seluruh modul lanjutan. Semua data berasal dari
 
 | Fitur | Status | Catatan |
 | --- | --- | --- |
-| Peta ruangan | ✅ | 3 lantai, 30 ruangan dalam denah bersudut ala direktori, pintu masuk, legenda fasilitas, SVG interaktif |
+| Peta ruangan | ✅ | 3 lantai, 30 ruangan dalam denah bersudut ala direktori, konteks luar gedung (jalan akses, trotoar, penyeberangan, jalur pejalan kaki, parkiran mobil/motor), legenda fasilitas, SVG interaktif |
 | Pencarian & filter | ✅ | Kode/nama ruangan, kapasitas minimum, per lantai |
 | Status ruangan | ✅ | Kosong/pending/terisi/nonaktif, selalu dengan ikon + pola, bukan warna saja |
 | Form booking | ❌ | Belum ada form pengajuan. Yang ada: kartu contoh penolakan bentrok (statis) |

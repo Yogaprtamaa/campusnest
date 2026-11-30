@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Award,
   BookOpen,
   CalendarDays,
   CheckCircle2,
@@ -34,7 +35,7 @@ const quickLinks = [
   { href: "/akademik/transkrip", label: "Transkrip", icon: ScrollText },
   { href: "/kelas", label: "Kelas LMS", icon: BookOpen },
   { href: "/jadwal", label: "Jadwal", icon: CalendarDays },
-  { href: "/keuangan", label: "Keuangan", icon: Wallet },
+  { href: "/akademik/sertifikat", label: "Sertifikat", icon: Award },
 ];
 
 export default function AkademikPage() {
